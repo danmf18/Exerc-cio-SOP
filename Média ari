@@ -1,0 +1,28 @@
+def calcular_media_entrada_usuario():
+    lista_numeros = []
+    print("Digite os números para calcular a média (digite 'fim' para terminar):")
+
+    while True:
+        entrada = input("> ")
+        if entrada.lower() == 'fim':
+            break
+        try:
+            # Converte a entrada para float (aceita números decimais)
+            numero = float(entrada)
+            lista_numeros.append(numero)
+        except ValueError:
+            # Trata entradas inválidas (não numéricas)
+            print("Entrada inválida. Digite um número válido ou 'fim'.")
+
+    if not lista_numeros:
+        return "Nenhum número válido inserido."
+
+    # Calcula a soma e a quantidade e depois a média
+    soma = sum(lista_numeros)
+    quantidade = len(lista_numeros)
+    media = soma / quantidade
+
+    return f"A média aritmética dos {quantidade} números é: {media:.2f}"
+
+# Executando a função
+print(calcular_media_entrada_usuario())
